@@ -1,0 +1,21 @@
+name: rename-portofolio
+on:
+  push:
+    branches: [update-portofolio-k3-cv]
+    paths: [.github/workflows/rename-portofolio.yml]
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: update-portofolio-k3-cv
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git mv -f index-portofolio-final.html index.html
+          git rm .github/workflows/rename-portofolio.yml
+          git commit -m "Ganti nama portofolio final menjadi index.html"
+          git push origin HEAD:update-portofolio-k3-cv
